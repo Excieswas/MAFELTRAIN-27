@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Apply as a Delegate · MAFELTRAIN</title>
+  <meta name="description" content="Apply to a MAFELTRAIN committee.">
+  <meta name="theme-color" content="#0b0907">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="site-header solid">
+  <div class="container bar">
+    <a href="index.html" class="brand" data-brand>MAFELTRAIN</a>
+    <nav class="nav" aria-label="Ana menü">
+      <a href="index.html">Home</a>
+      <a href="index.html#committees">Committees</a>
+      <a href="index.html#faq">Questions</a>
+    </nav>
+  </div>
+</header>
+
+<main class="page-top">
+  <div class="narrow">
+    <a href="index.html" class="muted" style="font-size:.75rem;letter-spacing:.2em">← BACK TO THE FAMILY</a>
+    <h1 class="section-title" style="margin-top:2rem">Apply as a delegate</h1>
+    <p class="section-intro" style="margin-bottom:3rem">
+      Choose your committee and tell us who you are. Applications are reviewed by the secretariat. Every delegate
+      is expected to be discreet, prepared and unafraid of a difficult negotiation.
+    </p>
+    <div class="hairline" style="margin:0 0 3rem;width:96px"></div>
+
+    <div id="alert" class="alert hidden" role="alert"></div>
+
+    <div id="no-committees" class="empty hidden">
+      No committees are accepting applications right now. Please check back later.
+    </div>
+
+    <form id="apply-form" novalidate class="hidden">
+      <fieldset>
+        <legend>Committee</legend>
+        <div class="field">
+          <label for="committee_id">Choose a committee</label>
+          <select id="committee_id" name="committee_id" aria-describedby="err-committee_id"></select>
+          <div class="err" id="err-committee_id"></div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>About you</legend>
+        <div class="form-grid">
+          <div class="field">
+            <label for="full_name">Full name</label>
+            <input id="full_name" name="full_name" autocomplete="name" aria-describedby="err-full_name">
+            <div class="err" id="err-full_name"></div>
+          </div>
+          <div class="field">
+            <label for="email">Email address</label>
+            <input id="email" name="email" type="email" autocomplete="email" aria-describedby="err-email">
+            <div class="err" id="err-email"></div>
+          </div>
+          <div class="field">
+            <label for="phone">Phone number</label>
+            <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+90 555 000 00 00" aria-describedby="err-phone">
+            <div class="err" id="err-phone"></div>
+          </div>
+          <div class="field">
+            <label for="school">School / institution</label>
+            <input id="school" name="school" aria-describedby="err-school">
+            <div class="err" id="err-school"></div>
+          </div>
+          <div class="field">
+            <label for="grade">Grade / class</label>
+            <input id="grade" name="grade" aria-describedby="err-grade">
+            <div class="err" id="err-grade"></div>
+          </div>
+          <div class="field">
+            <label for="english_level">English proficiency</label>
+            <select id="english_level" name="english_level" aria-describedby="err-english_level">
+              <option value="">Select a level</option>
+              <option>Basic</option>
+              <option>Intermediate</option>
+              <option>Advanced</option>
+              <option>Fluent</option>
+              <option>Native</option>
+            </select>
+            <div class="err" id="err-english_level"></div>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Your record</legend>
+        <div class="form-grid">
+          <div class="field full">
+            <label for="previous_mun_experience">Previous MUN experience (optional)</label>
+            <textarea id="previous_mun_experience" name="previous_mun_experience" rows="3" maxlength="1000" aria-describedby="hint-exp err-previous_mun_experience"></textarea>
+            <div class="hint" id="hint-exp">Conferences, roles, awards. Write “None” if this is your first.</div>
+            <div class="err" id="err-previous_mun_experience"></div>
+          </div>
+          <div class="field full">
+            <label for="motivation">Motivation letter</label>
+            <textarea id="motivation" name="motivation" rows="7" maxlength="2000" aria-describedby="hint-mot err-motivation"></textarea>
+            <div class="hint" id="hint-mot"><span id="mot-count">0</span> / 2000 characters · at least 50</div>
+            <div class="err" id="err-motivation"></div>
+          </div>
+        </div>
+      </fieldset>
+
+      <!-- Bot tuzağı: insanlara görünmez -->
+      <div class="honeypot" aria-hidden="true">
+        <label>Website <input id="website" name="website" tabindex="-1" autocomplete="off"></label>
+      </div>
+
+      <div class="form-foot">
+        <p>Your details are shared only with the MAFELTRAIN secretariat.</p>
+        <button type="submit" id="submit-btn" class="btn solid">Submit application</button>
+      </div>
+    </form>
+  </div>
+</main>
+
+<footer class="site-footer" style="margin-top:6rem">
+  <div class="container"><p class="copy">© <span id="year"></span> <span data-brand>MAFELTRAIN</span></p></div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="assets/config.js"></script>
+<script src="assets/common.js"></script>
+<script src="assets/apply.js"></script>
+</body>
+</html>

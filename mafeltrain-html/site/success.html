@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Application received · MAFELTRAIN</title>
+  <meta name="theme-color" content="#0b0907">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main class="center-screen">
+  <p class="eyebrow">Your letter has reached the table.</p>
+  <h1 id="title">Thank you.</h1>
+  <div class="hairline"></div>
+  <p class="lead">
+    Your application <span id="for-committee"></span>is in the hands of the secretariat. Decisions are made quietly.
+    You will be contacted at the email address you provided.
+  </p>
+  <div class="row gap" style="margin-top:3rem;justify-content:center">
+    <a href="index.html" class="btn">Return to the family</a>
+  </div>
+</main>
+<script>
+  // Adı ve komiteyi güvenli şekilde URL'den al. Sadece harf/rakam kabul edilir.
+  (function () {
+    var p = new URLSearchParams(location.search);
+    var name = (p.get('n') || '').replace(/[^\p{L}\s'-]/gu, '').slice(0, 40).trim();
+    var committee = (p.get('c') || '').replace(/[^A-Za-z0-9-]/g, '').slice(0, 12);
+    if (name) document.getElementById('title').textContent = 'Thank you, ' + name + '.';
+    if (committee) document.getElementById('for-committee').textContent = 'for ' + committee + ' ';
+  })();
+</script>
+</body>
+</html>

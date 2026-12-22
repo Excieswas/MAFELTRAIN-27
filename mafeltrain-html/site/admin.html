@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Yönetim · MAFELTRAIN</title>
+  <meta name="theme-color" content="#0b0907">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<!-- GİRİŞ EKRANI -->
+<section id="login-view" class="login-wrap hidden">
+  <div class="login-box">
+    <p class="eyebrow center" style="display:block">Restricted</p>
+    <h1 style="margin-top:.8rem">The Office</h1>
+    <div class="hairline"></div>
+    <div id="login-alert" class="alert hidden" role="alert"></div>
+    <form id="login-form" novalidate class="admin-form" style="grid-template-columns:1fr">
+      <div class="field">
+        <label for="login-email">E-posta</label>
+        <input id="login-email" type="email" autocomplete="username" required>
+      </div>
+      <div class="field">
+        <label for="login-password">Şifre</label>
+        <input id="login-password" type="password" autocomplete="current-password" required>
+      </div>
+      <button type="submit" class="btn solid" id="login-btn" style="width:100%">Giriş yap</button>
+    </form>
+  </div>
+</section>
+
+<!-- YÖNETİM EKRANI -->
+<section id="app-view" class="admin-shell hidden">
+  <aside class="admin-side">
+    <a href="index.html" class="brand" data-brand>MAFELTRAIN</a>
+    <nav aria-label="Yönetim menüsü">
+      <button type="button" data-tab="overview">GENEL BAKIŞ</button>
+      <button type="button" data-tab="applications">BAŞVURULAR</button>
+      <button type="button" data-tab="committees">KOMİTELER</button>
+      <button type="button" data-tab="content">SİTE İÇERİĞİ</button>
+    </nav>
+    <button type="button" class="link-btn" id="logout-btn">ÇIKIŞ YAP</button>
+  </aside>
+  <div class="admin-main" id="view" aria-live="polite"></div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="assets/config.js"></script>
+<script src="assets/common.js"></script>
+<script src="assets/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+MAFELTRAIN - BASİT KURULUM (HTML SÜRÜMÜ)
+=========================================
+Bu sürümde npm, Node.js, derleme ya da komut satırı yok.
+Gerekenler: bir Supabase hesabı ve bir tarayıcı.
+
+ADIM 1 - Supabase projesi (ücretsiz)
+  1. https://supabase.com > kayıt olun > "New project" ile proje açın.
+  2. Sol menü > SQL Editor > New query.
+  3. supabase/schema.sql dosyasının TAMAMINI kopyalayıp yapıştırın > Run.
+     "Success" yazmalı. Hata çıkarsa hata metnini bana gönderin.
+
+ADIM 2 - Bağlantı bilgileri
+  Project Settings > API bölümünden iki değeri kopyalayın:
+    Project URL       -> site/assets/config.js içinde SUPABASE_URL
+    anon public key   -> site/assets/config.js içinde SUPABASE_ANON_KEY
+  service_role anahtarını HİÇBİR YERE yazmayın. Bu sürüme gerek yok.
+  config.js dosyasını Not Defteri ile açıp değerleri yapıştırın ve kaydedin.
+
+ADIM 3 - Admin hesabı
+  1. Supabase > Authentication > Users > "Add user" > "Create new user"
+     E-posta ve güçlü bir şifre girin. "Auto Confirm User" seçeneğini işaretleyin.
+  2. Supabase > SQL Editor > New query, şunu yazıp Run deyin
+     (mail@adresiniz.com kısmını kendi e-postanızla değiştirin):
+
+       insert into public.admin_users (id, email)
+       select id, email from auth.users where email = 'mail@adresiniz.com';
+
+  3. (Önerilir) Authentication > Providers > Email bölümünde
+     "Allow new users to sign up" seçeneğini kapatın. Böylece dışarıdan
+     hesap açılamaz.
+
+ADIM 4 - Siteyi açmak
+  Yöntem A (en kolay, yayınlamadan denemek için):
+    site klasöründeki index.html dosyasına çift tıklayın.
+    Anasayfa ve başvuru formu çalışır.
+    Yönetim için admin.html dosyasına çift tıklayın, e-posta ve şifrenizle girin.
+    Bazı tarayıcılar yerel dosyalarda giriş işlemini engelleyebilir.
+    Böyle bir sorun olursa Yöntem B'yi kullanın.
+
+  Yöntem B (internete yayınlama, önerilen):
+    Cloudflare Pages kullanın:
+    1. https://dash.cloudflare.com > Workers & Pages > Create > Pages
+       > "Upload assets" seçin (ya da GitHub'a yükleyip bağlayın).
+    2. Proje adı verin, "site" klasörünün İÇİNDEKİ dosyaları yükleyin
+       (site klasörünün kendisini değil, içindekileri seçin).
+    3. Build komutu boş bırakılır. Çıktı klasörü: /
+    4. Yayınlanınca size bir adres verilir. Admin: adres/admin.html
+
+GÜVENLİK HAKKINDA
+  - anon key tarayıcıda görünür. Bu normaldir, tasarım gereğidir.
+  - Verileri koruyan şey veritabanı kurallarıdır (schema.sql içinde).
+  - Ziyaretçi sadece açık komitelere başvurabilir, başvuruları göremez.
+  - Admin paneline sadece admin_users tablosunda kayıtlı hesaplar girebilir.
+
+SORUN OLURSA
+  "Ayarlar eksik" yazısı -> config.js değerleri doldurulmamış.
+  "Bu hesap yönetici olarak tanımlı değil" -> ADIM 3.2'deki SQL'i çalıştırın.
+  Komiteler görünmüyor -> schema.sql tam çalıştırılmamış olabilir, tekrar çalıştırın.
+  Başvuru gönderilmiyor -> Tarayıcıda F12 > Console sekmesindeki kırmızı mesajı bana yapıştırın.

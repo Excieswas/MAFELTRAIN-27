@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MAFELTRAIN — Model United Nations</title>
+  <meta name="description" content="MAFELTRAIN is an invitation-only Model United Nations conference. Apply as a delegate and take your seat at the table.">
+  <meta property="og:title" content="MAFELTRAIN — Every empire has a beginning.">
+  <meta property="og:description" content="Apply as a delegate to MAFELTRAIN.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#0b0907">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="site-header" id="top">
+  <div class="container bar">
+    <a href="index.html" class="brand" data-brand>MAFELTRAIN</a>
+    <nav class="nav" aria-label="Ana menü">
+      <a href="#about">The Family</a>
+      <a href="#committees">Committees</a>
+      <a href="#schedule">Schedule</a>
+      <a href="#faq">Questions</a>
+      <a href="#contact">Contact</a>
+      <a href="apply.html" class="btn small">Apply</a>
+    </nav>
+    <button class="menu-btn" id="menu-btn" aria-label="Menüyü aç" aria-expanded="false" aria-controls="mobile-menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#about">The Family</a>
+  <a href="#committees">Committees</a>
+  <a href="#schedule">Schedule</a>
+  <a href="#faq">Questions</a>
+  <a href="#contact">Contact</a>
+  <a href="apply.html" class="btn solid">Apply as a delegate</a>
+</div>
+
+<main>
+  <!-- KAHRAMAN -->
+  <section class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow">Model United Nations</p>
+      <h1 data-brand>MAFELTRAIN</h1>
+      <div class="hairline"></div>
+      <h2 id="hero-title">EVERY EMPIRE HAS A BEGINNING.</h2>
+      <p class="sub" id="hero-subtitle">The stage is set. The decisions are yours.</p>
+      <div class="row ctas">
+        <a href="apply.html" class="btn solid">Apply as a delegate</a>
+        <a href="#about" class="btn">Explore the conference</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- GERİ SAYIM -->
+  <section class="section-alt" id="countdown-section" style="padding:4.5rem 0">
+    <div class="container center">
+      <p class="muted" style="letter-spacing:.2em;font-size:.9rem">The doors open in</p>
+      <div id="countdown" class="countdown" role="timer" aria-label="Konferansa kalan süre"></div>
+      <p id="countdown-finished" class="countdown-finished hidden"></p>
+      <p class="muted" id="location" style="margin-top:1.5rem;font-size:.9rem"></p>
+    </div>
+  </section>
+
+  <!-- DUYURULAR -->
+  <section class="section" id="announcements-section" style="padding-bottom:0">
+    <div class="narrow">
+      <div class="announce" id="announcements"></div>
+    </div>
+  </section>
+
+  <!-- HAKKINDA -->
+  <section class="section" id="about">
+    <div class="container">
+      <div class="about-grid reveal">
+        <div>
+          <h2>The Family</h2>
+          <div class="hairline" style="margin-left:0"></div>
+        </div>
+        <div>
+          <div class="about-block"><h3>Vision</h3><p id="about-vision"></p></div>
+          <div class="about-block" style="margin-top:3rem"><h3>Mission</h3><p id="about-mission"></p></div>
+          <div class="about-block" style="margin-top:3rem"><h3>What makes it different</h3><p id="about-special"></p></div>
+        </div>
+      </div>
+      <figure class="quote reveal" id="quote-block">
+        <blockquote id="about-quote"></blockquote>
+        <cite id="about-quote-author"></cite>
+      </figure>
+    </div>
+  </section>
+
+  <!-- KOMİTELER -->
+  <section class="section section-alt" id="committees">
+    <div class="container">
+      <div class="reveal">
+        <h2 class="section-title">The Committees</h2>
+        <p class="section-intro">Three tables. Three agendas. Choose the room where your influence matters most.</p>
+      </div>
+      <div class="committees" id="committee-list"></div>
+    </div>
+  </section>
+
+  <!-- PROGRAM -->
+  <section class="section" id="schedule">
+    <div class="narrow reveal">
+      <h2 class="section-title">The Schedule</h2>
+      <ol class="timeline" id="schedule-list"></ol>
+    </div>
+  </section>
+
+  <!-- SEKRETERYA -->
+  <section class="section section-alt" id="secretariat-section">
+    <div class="container reveal">
+      <h2 class="section-title">The Secretariat</h2>
+      <div class="people" id="secretariat-list"></div>
+    </div>
+  </section>
+
+  <!-- SSS -->
+  <section class="section" id="faq">
+    <div class="narrow reveal">
+      <h2 class="section-title">Questions</h2>
+      <div class="faq" id="faq-list"></div>
+    </div>
+  </section>
+
+  <!-- İLETİŞİM -->
+  <section class="section section-alt" id="contact">
+    <div class="narrow center reveal">
+      <h2 class="section-title">Contact</h2>
+      <div style="margin-top:2.5rem;color:var(--smoke)">
+        <p id="contact-email"></p>
+        <p id="contact-phone"></p>
+      </div>
+      <a href="apply.html" class="btn solid" style="margin-top:2.5rem">Apply as a delegate</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p class="brand" data-brand>MAFELTRAIN</p>
+    <div class="socials" id="socials"></div>
+    <p class="copy">© <span id="year"></span> <span data-brand>MAFELTRAIN</span>. All rights reserved.</p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="assets/config.js"></script>
+<script src="assets/common.js"></script>
+<script src="assets/home.js"></script>
+</body>
+</html>
